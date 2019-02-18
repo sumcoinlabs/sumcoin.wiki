@@ -195,9 +195,9 @@ sumcoin-cli listaccounts
 "Empty brackets {} indicate that no address exists. You must create one."
 _Anything between the brackets means you can safely skip to the next part._
 
-If you get empty brackets (result #2), then create a default wallet address:
+If you get empty brackets (result #2), then create a default Wallet Address and Account name by running:
 ```
-sumcoin-cli getnewaddress
+sumcoin-cli getnewaddress "makeUpAccountName"
 ```
 ### You can safely skip this if you are CERTAIN one has already been created.
 CAS will NOT work with Sumcoin Core unless at least one address exists!
