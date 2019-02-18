@@ -98,17 +98,19 @@ The RPC token is designed to eliminate the need for hard-coded passwords in conf
 ```
 wget https://raw.githubusercontent.com/sumcoinlabs/sumcoin/master/share/rpcauth/rpcauth.py -O~/.sumcoin/rpcauth.py
 ```
-
+_May Be Deprecated_
 ### Modify the file permissions to allow the script to execute:
 
 ```
 chmod +x ~/.sumcoin/rpcauth.py
 ```
-
+## Best Method
 ### Then finally run the RPC token generator that you just installed and enabled:
+### Path, 
+root@root:~/sumcoin/share/rpcauth$
 
 ```
-~/.sumcoin/rpcauth.py AnyNameYouWantHere
+./rpcauth.py AnyNameYouWantHere
 ```
 
 Save the name you entered above, the resulting token, AND the generated password. You'll need it in the next step. The “AnyNameYouWantHere” is the “RPC User”, and the generated password is your “RPC Password” for CAS. The token is put in the sumcoin.conf file (as described below).
