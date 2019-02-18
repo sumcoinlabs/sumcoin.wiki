@@ -197,7 +197,7 @@ _Anything between the brackets means you can safely skip to the next part._
 
 If you get empty brackets (result #2), then create a default Wallet Address and Account name by running:
 ```
-sumcoin-cli getnewaddress "makeUpAccountName"
+sumcoin-cli getnewaddress "makeUpWalletNameBetweenQuotes"
 ```
 ### You can safely skip this if you are CERTAIN one has already been created.
 CAS will NOT work with Sumcoin Core unless at least one address exists!
