@@ -129,6 +129,7 @@ Add (or modify) the following settings in the configuration file:
 ```
 server=1
 daemon=1
+rpcport=3332
 deprecatedrpc=accounts
 addresstype=legacy
 ```
@@ -201,8 +202,8 @@ Set Buy Rate Source to whatever source you prefer.
 Set Minimum Cash Amount PerTransaction* to zero – this enables any sale.
 Select your Hot Wallet Buy source to “sumcoin Core - sumcoind”.
 Enter the Parameters for the Hot Wallet Buy source as determined in the previous step:
-Example (typical): “http:rpcuser:rpcpw:127.0.0.1:8332”
-Example with a specific wallet: “http:rpcuser:rpcpw:127.0.0.1:8332:walletname”
+Example (typical): “http:rpcuser:rpcpw:127.0.0.1:3332”
+Example with a specific wallet: “http:rpcuser:rpcpw:127.0.0.1:3332:walletname”
 Click on “SUBMIT” to save your settings.
 Finally, test it out by selecting Test Hot Wallet Buy from the RUN SUM SETTINGS TEST.
 Presuming everything was entered correctly, you should receive confirmation of success!
