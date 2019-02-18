@@ -112,15 +112,23 @@ root@root:~/sumcoin/share/rpcauth$
 ```
 ./rpcauth.py AnyNameYouWantHere
 ```
+## Example Result 
 
-Save the name you entered above, the resulting token, AND the generated password. You'll need it in the next step. The “AnyNameYouWantHere” is the “RPC User”, and the generated password is your “RPC Password” for CAS. The token is put in the sumcoin.conf file (as described below).
+root@root:~/sumcoin/share/rpcauth$ ./rpcauth.py sumcoinatm
+String to be appended to sumcoin.conf:
+rpcauth=AnyNameYouWantHere:aac8dlfjsdfkjds876dfpdsfjhlsdlkfasd8plkdjf8d8984lndlkdfjsdflkjsadfkfjkhlkjhdjdfh3b90e44ddca2
+Your password:
+T0Dx2VLjgikeTANOGosdifoIJH80Xn2E0Tcx-jdlh1GIcr8c=
+
+
+## Save ## the name you entered above, the resulting token, AND the generated password. You'll need it in the next step. The “AnyNameYouWantHere” is the “RPC User”, and the generated password is your “RPC Password” for CAS. The token is put in the sumcoin.conf file (as described below).
 
 ### A sample token is all one line and should look similiar to this:
 
-AnyNameYouWantHere:e5305a4d7e2c760b196882d2896f77$c5b5e7f6970f7c0544244189f
+AnyNameYouWantHere:aac8dlfjsdfkjds876dfpdsfjhlsdlkfasd8plkdjf8d8984lndlkdfjsdflkjsadfkfjkhlkjhdjdfh3b90e44ddca2
 
 ### The generated password may look like:
-6szuvplZHgwKWrif_Ms2StzICOJLp4jbwsPRgPiKDqA=
+T0Dx2VLjgikeTANOGosdifoIJH80Xn2E0Tcx-jdlh1GIcr8c=
  
 ### Modify the sumcoin.conf configuration file:
 
