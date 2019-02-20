@@ -146,11 +146,12 @@ While you might (under certain circumstances) might want to start the daemon exc
 ### Add (or modify) the following settings in the configuration file:
 
 ```
+deprecatedrpc=accounts
+deprecatedrpc=estimatefee
+addresstype=legacy
 server=1
 daemon=1
-rpcport=3332
-deprecatedrpc=accounts
-addresstype=legacy
+rpcallowip=your_Server_IP_for_CAS
 ```
 
 The RPC (Remote Procedure Call) uses "credentials" to communicate between programs. It's required, and can be a security issue if insecure. Depending on the RPC settings and your firewall, you might expose your wallet to the world - and that would be unwise. Research the subject before randomly changing any settings.
@@ -164,6 +165,16 @@ rpcpassword=DontUseThis!YouHaveBeenWarned!
 rpcauth=AnyNameYouWantHere:e5305a4d7e2c760b196882d2896f77$c5b5e7f6970f7c0544244189f45622887642dca2f36761bcecc1d8055fe8416d
 ```
 
+### Your end result should look like this Example in sumcoin.conf (Tested v0.16.1)
+```
+addresstype=legacy
+deprecatedrpc=accounts
+deprecatedrpc=estimatefee
+server=1
+daemon=1
+rpcallowip=your_Server_IP_for_CAS
+rpcauth=WalletName:bbc8fHC2jkeyojdlnlfnd89c1d61cee0aa70aa947e060617fd9231fac102b25cchh3jwls7bBb90e44ddca2
+```
 ### Use either the top method or bottom (preferred) method.
 
 If using the first/top method, the rpcpassword is whatever you want it to be.      
@@ -235,10 +246,10 @@ Whether using the default ("") or not, we'll refer to it as "walletname" in the 
 * Enter the Parameters for the Hot Wallet Buy source as determined in the previous step:
 
 ### Example (typical): 
-“http:rpcuser:rpcpw:127.0.0.1:3332”
+“http:walletName:rpcpw:CASserverIP:3332”
 
 ### Example with a specific wallet: 
-“http:rpcuser:rpcpw:127.0.0.1:3332:walletname”
+“http:rpcuser:rpcpw:CASserverIP:3332:walletname”
 
 ## Click on “SUBMIT” to save your settings.
 
