@@ -1,20 +1,20 @@
-Build Your Own Raspberry Pi Sumcoin Supernode
+## Build Your Own Raspberry Pi Sumcoin Supernode
 
 
 
 
 
-###LAST UPDATED JUNE 18, 2019
+### LAST UPDATED JUNE 18, 2019
 Disclaimer: I cannot guarantee these steps will work 100% of the time. Like all DIY tutorials they make assumptions about things and are subject to external libraries and software being updated or changed. I periodically test and update these steps for changes or additions, but I can't guarantee that some troubleshooting won't be needed to get your node up and running.
 
 ###PRELIMINARIES
-This tutorial is to install Sumcoin on a Raspberry Pi 2. These steps will install version 0.10.2.2. If you wish to install 0.8.7.5 (the previous version) instead, you can find DIY steps here. Options are given to install the GUI and wallet or not. The blockchain is currently around 4.6GBs and so a minimum 16GB microSD card should be used unless the blockchain is to be stored externally (like on a USB drive).
+This tutorial is to install Sumcoin on a Raspberry Pi 2. These steps will install version 0.16.1 If you wish to install 0.8.7.5 (A previous deprecated version) instead, you can find DIY steps here. Options are given to install the GUI and wallet or not. The blockchain is currently around 600.6MBs and so a minimum 16GB microSD card should be used unless the blockchain is to be stored externally (like on a USB drive).
 
 If you run into any Raspberry Pi problems while going through these steps, the Raspberry Pi Docs are a good source for help:
 
 http://www.raspberrypi.org/documentation/
 
-##FULL STEPS
+## FULL STEPS
 Assembling the Raspberry Pi
 Download and Install Raspbian on the microSD card
 Configuring Raspbian
@@ -33,27 +33,29 @@ USB wifi adapter -or- Ethernet cable for direct connect to your router
 PURCHASE OPTIONS
 You can find what is needed to build a Sumcoin raspnode for less than $100.
 
-The CanaKit Raspberry Pi Starter Kit costs $70 (plus tax and shipping) and comes with everything you need except an Ethernet cable (if you wish to cable directly to your router) and it comes with an 8GB microSD instead of the required 16GB.
+The CanaKit Raspberry Pi Starter Kit costs $79 (plus tax and shipping) and comes with everything you need except an Ethernet cable (if you wish to cable directly to your router) and it comes with an 32GB microSD instead of the required 16GB.
 
-##EQUIPMENT FOR SETUP
+## EQUIPMENT FOR SETUP
 HDMI cable
 Monitor with HDMI in or adapters to convert HDMI to your monitor
 USB keyboard
 Router and a connection to the Internet
 Separate PC which needs to be able to read a microSD card
-ASSEMBLY
+
+## ASSEMBLY
 How to assemble your Raspberry Pi will depend on the case purchased. Once assembled, plug in your USB keyboard, HDMI cable to your monitor, and either your USB Wifi adapter or an Ethernet cable going to your router.
 
 The device will automatically power on once you plug in the micro USB power cable.
 
-##INSTALLING THE RASPBIAN OS
+## INSTALLING THE RASPBIAN OS
+
 If your Raspberry Pi came with a microSD card preloaded with NOOBS you can insert the microSD card into your Raspberry Pi, plug in your power cable and it will walk you through your setup. Make sure you select Raspbian as your OS choice, which should be the first on the list. It will take a few minutes to install. Once that is finished, reboot and jump to Raspbian config options.
 
 If you have a brand new microSD card, you will need to download a Raspbian image to your PC and image your microSD card. This tutorial will assume you are using a PC running Microsoft Windows. Instructions for imaging using Mac or Linux can be found in the Raspberry Pi documents:
 
 http://www.raspberrypi.org/documentation/installation/installing-images/README.md
 
-###You can find the latest on the Raspberry Pi downloads page:
+### You can find the latest on the Raspberry Pi downloads page:
 
 http://www.raspberrypi.org/downloads/
 
@@ -79,7 +81,7 @@ Insert your microSD card into your PC. Launch Win32DiskImager. Select the Raspbi
 
 Once finished, eject your microSD card. Insert your microSD card into your Raspberry Pi and plug in the power cable and wait while it boots up.
 
-RASPBIAN CONFIG OPTIONS
+### RASPBIAN CONFIG OPTIONS
 When you first boot Raspbian you will be prompted with the raspi-config menu shown below:
 
 
@@ -87,7 +89,7 @@ If you used NOOBS to install Raspbian your file system will already be expanded 
 
 Select “1 Expand File System" which will expand the file system to fill the card.
 
-OPTIONAL
+### OPTIONAL
 
 If you won't be using Sumcoin-Qt (the GUI) then you can run it 'headless' and we can allocate a little more RAM to the CPU.
 
@@ -133,7 +135,7 @@ Once done, select "Finished" and your Raspberry Pi will reboot.
 
 When you get the "login" prompt, enter your username "pi" and it will prompt you for your password. Enter your password (which won't show up) and hit <enter> to log in (the password will be "raspberry" if you didn't change it in the raspi-config).
 
-###EDITING FILES
+### EDITING FILES
 We'll be using the command line to edit files. If you are not familiar with a command line this may be a little tricky. Raspbian comes with a few editors. Nano is a relatively friendly editor and this tutorial will use that, but Raspbian also has vi for users who prefer it and can be used instead. If you have not used vi before, you should stick with nano.
 
 For those not familiar with Linux, some actions we take will require root privileges. We get that by using the command “sudo" before our desired command. This will only work if you are logged in as a user with sudo rights, which the default Raspbian user (“pi" in our case) has. Sudo can be set to require a password, but the default Raspbian user should be set to not need one.
@@ -152,7 +154,7 @@ Then save and exit. Reboot to have it take effect. Reboot with
 ```
 pi@raspnode~$ sudo shutdown -r now
 ```
-###ENLARGE SWAP FILE
+### ENLARGE SWAP FILE
 
 A swap file allows the microCD card to be used as extra memory if needed. It is slower and heavy use will shorten the life of a microSD card. Raspbian defaults to a 100Mb swap file which is not actually needed to build and run Sumcoin under normal operating conditions. However if you are expecting to download the whole blockchain on the raspnode or the blockchain gets significantly behind, the downloading of extra blocks to catch up can exceed the built in memory and cause Sumcoin to crash (possibly corrupting data). Enlarging the swap file by a little bit protects against this possibility.
 
@@ -171,7 +173,7 @@ Save and exit. Then run:
 pi@raspnode~$ sudo dphys-swapfile setup
 pi@raspnode~$ sudo dphys-swapfile swapon
 ```
-###NETWORKING ON THE RASPBERRY PI
+### NETWORKING ON THE RASPBERRY PI
 If you are using an Ethernet cable and plugging directly into your router and DHCP is turned on, you can plug that in and you should have access to the Internet. You can check by pinging out:
 ```
 pi@raspnode~$ ping google.com
@@ -207,7 +209,7 @@ pi@raspnode~$ sudo ifup wlan0
 ```
 If you need to set a static IP, that is currently out of the scope of this tutorial.
 
-###DOWNLOADING Sumcoin DEPENDENCIES
+### DOWNLOADING Sumcoin DEPENDENCIES
 In order to install Sumcoin we need to install a few tools and software packages. First let's make sure everything is up to date and update it if it isn't:
 ```
 pi@raspnode~$ sudo apt-get update
@@ -240,7 +242,7 @@ The "make -j4" command should take around 5 minutes to complete. If you get erro
 ```
 pi@raspnode~/bin/db-4.8.30.NC/build_unix$ sudo make install
 ```
-###INSTALLING Sumcoin
+### INSTALLING Sumcoin
 Download the Sumcoin 0.16.1 source code from github and build it:
 ```
 pi@raspnode~/bin/db-4.8.30.NC/build_unix$ cd ~/bin
@@ -264,7 +266,7 @@ The '-O2' arguments above are a capital letter O, not the number zero. Make sure
 
 If you want Sumcoin to use UPnP to try to automatically forward port 9333 from your router than add "--enable-upnp-default" as another argument for configure.
 
-###Once that completes, then run:
+### Once that completes, then run:
 ```
 pi@raspnode~/bin/Sumcoin$ make -j2
 ```
@@ -272,7 +274,7 @@ The "make -j2" command should take around 60 minutes to complete if running with
 ```
 pi@raspnode~/bin/Sumcoin$ sudo make install
 ```
-CONFIGURE AND RUN Sumcoin
+### CONFIGURE AND RUN Sumcoin
 Move to your home directory:
 ```
 pi@raspnode~/bin/Sumcoin$ cd ~/
