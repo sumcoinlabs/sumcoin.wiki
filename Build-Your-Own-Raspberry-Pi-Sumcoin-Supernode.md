@@ -7,7 +7,7 @@
 ### LAST UPDATED JUNE 18, 2019
 Disclaimer: I cannot guarantee these steps will work 100% of the time. Like all DIY tutorials they make assumptions about things and are subject to external libraries and software being updated or changed. I periodically test and update these steps for changes or additions, but I can't guarantee that some troubleshooting won't be needed to get your node up and running.
 
-###PRELIMINARIES
+### PRELIMINARIES
 This tutorial is to install Sumcoin on a Raspberry Pi 2. These steps will install version 0.16.1 If you wish to install 0.8.7.5 (A previous deprecated version) instead, you can find DIY steps here. Options are given to install the GUI and wallet or not. The blockchain is currently around 600.6MBs and so a minimum 16GB microSD card should be used unless the blockchain is to be stored externally (like on a USB drive).
 
 If you run into any Raspberry Pi problems while going through these steps, the Raspberry Pi Docs are a good source for help:
