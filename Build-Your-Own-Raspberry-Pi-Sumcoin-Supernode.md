@@ -1,11 +1,11 @@
 ## Build Your Own Raspberry Pi Sumcoin Supernode
 
-
+![](https://pbs.twimg.com/media/D9awnDAUcAAS5EB?format=png&name=900x900)
 
 
 
 ### LAST UPDATED JUNE 18, 2019
-Disclaimer: I cannot guarantee these steps will work 100% of the time. Like all DIY tutorials they make assumptions about things and are subject to external libraries and software being updated or changed. I periodically test and update these steps for changes or additions, but I can't guarantee that some troubleshooting won't be needed to get your node up and running.
+Disclaimer: No guarantee these steps will work 100% of the time. Like all DIY tutorials they make assumptions about things and are subject to external libraries and software being updated or changed. Steps are periodically tested and update these steps for changes or additions, but no guarantee that some troubleshooting won't be needed to get your node up and running.
 
 ### PRELIMINARIES
 This tutorial is to install Sumcoin on a Raspberry Pi 2. These steps will install version 0.16.1 If you wish to install 0.8.7.5 (A previous deprecated version) instead, you can find DIY steps here. Options are given to install the GUI and wallet or not. The blockchain is currently around 600.6MBs and so a minimum 16GB microSD card should be used unless the blockchain is to be stored externally (like on a USB drive).
@@ -15,34 +15,37 @@ If you run into any Raspberry Pi problems while going through these steps, the R
 http://www.raspberrypi.org/documentation/
 
 ## FULL STEPS
-Assembling the Raspberry Pi
-Download and Install Raspbian on the microSD card
-Configuring Raspbian
-Enlarge Swap File
-Configure networking on the Raspberry Pi
-Downloading and installing Sumcoin and dependencies
-Configure and run Sumcoin
-Configure home network to sync up with the Sumcoin network
-Confirm your node is reachable by the network
-EQUIPMENT FOR NODE
-Raspberry Pi 2
-Case fitting Raspberry Pi B+ form
-Power supply (micro USB, 5V, at least 2A)
-USB wifi adapter -or- Ethernet cable for direct connect to your router
-16GB MicroSD card (class 10) or larger
-PURCHASE OPTIONS
-You can find what is needed to build a Sumcoin raspnode for less than $100.
+* Assembling the Raspberry Pi
+* Download and Install Raspbian on the microSD card
+* Configuring Raspbian
+* Enlarge Swap File
+* Configure networking on the Raspberry Pi
+* Downloading and installing Sumcoin and dependencies
+* Configure and run Sumcoin
+* Configure home network to sync up with the Sumcoin network
+* Confirm your node is reachable by the network
+
+## EQUIPMENT FOR NODE
+* Raspberry Pi 3 b+
+* Case fitting Raspberry Pi 3 B+ form
+* Power supply (micro USB, 5V, at least 2A)
+* USB wifi adapter -or- Ethernet cable for direct connect to your router
+* 32GB MicroSD card (class 10) or larger
+
+## PURCHASE OPTIONS
+You can find what is needed to build a Sumcoin raspnode for less than $100 on Amazon or Ebay etc.
 
 The CanaKit Raspberry Pi Starter Kit costs $79 (plus tax and shipping) and comes with everything you need except an Ethernet cable (if you wish to cable directly to your router) and it comes with an 32GB microSD instead of the required 16GB.
 
 ## EQUIPMENT FOR SETUP
-HDMI cable
-Monitor with HDMI in or adapters to convert HDMI to your monitor
-USB keyboard
-Router and a connection to the Internet
-Separate PC which needs to be able to read a microSD card
+* HDMI cable
+* Monitor with HDMI in or adapters to convert HDMI to your monitor
+* USB keyboard
+* Router and a connection to the Internet
+* Separate PC which needs to be able to read a microSD card
 
 ## ASSEMBLY
+
 How to assemble your Raspberry Pi will depend on the case purchased. Once assembled, plug in your USB keyboard, HDMI cable to your monitor, and either your USB Wifi adapter or an Ethernet cable going to your router.
 
 The device will automatically power on once you plug in the micro USB power cable.
@@ -156,6 +159,8 @@ pi@raspnode~$ sudo shutdown -r now
 ```
 ### ENLARGE SWAP FILE
 
+* Preferred File Swap method is on Sumcoin Github 
+
 A swap file allows the microCD card to be used as extra memory if needed. It is slower and heavy use will shorten the life of a microSD card. Raspbian defaults to a 100Mb swap file which is not actually needed to build and run Sumcoin under normal operating conditions. However if you are expecting to download the whole blockchain on the raspnode or the blockchain gets significantly behind, the downloading of extra blocks to catch up can exceed the built in memory and cause Sumcoin to crash (possibly corrupting data). Enlarging the swap file by a little bit protects against this possibility.
 
 Edit /etc/dphys-swap:
@@ -210,12 +215,13 @@ pi@raspnode~$ sudo ifup wlan0
 If you need to set a static IP, that is currently out of the scope of this tutorial.
 
 ### DOWNLOADING Sumcoin DEPENDENCIES
+
 In order to install Sumcoin we need to install a few tools and software packages. First let's make sure everything is up to date and update it if it isn't:
 ```
 pi@raspnode~$ sudo apt-get update
 pi@raspnode~$ sudo apt-get upgrade -y
 ```
-This one liner will download and install the packages we will need for Sumcoin 0.16.1:
+This one liner will download and install the packages we will need for Sumcoin 0.16.1.0:
 ```
 pi@raspnode~$ sudo apt-get install autoconf libtool libssl-dev libboost-all-dev libminiupnpc-dev -y
 ```
@@ -294,7 +300,7 @@ And add in a rpcuser and rpcpassword, it should look something like this if you 
 rpcuser=Sumcoinrpc
 rpcpassword=21Hy2d5kycuoLzWxdJjQoVN1jtL7Q5kzqhHz3ZfuYNCU
 ```
-THIS IS JUST AN EXAMPLE, DO NOT USE THIS PASSWORD!
+* THIS IS JUST AN EXAMPLE, DO NOT USE THIS PASSWORD!
 
 Save and exit and now you can run Sumcoind with:
 ```
@@ -308,17 +314,20 @@ Then run:
 ```
 pi@raspnode~$ Sumcoin-qt
 ```
-Downloading and verifying the full Sumcoin blockchain on the raspberry pi takes around 12 hours as of June 2015 (a significant reduction from using 0.8.7.5 which took around 36 hours, this is probably due to header first improvements). If you already have a copy of the blockchain on another computer, you can transfer the contents of the Sumcoin data directory (except for wallet.dat, unless you wish to move your wallet over as well) to the .Sumcoin directory.
+Downloading and verifying the full Sumcoin blockchain on the raspberry pi takes around 2 hours as of June 2019 (a significant reduction from using 0.8.7.5 which took around 6 hours, this is probably due to header first improvements). If you already have a copy of the blockchain on another computer, you can transfer the contents of the Sumcoin data directory (except for wallet.dat, unless you wish to move your wallet over as well) to the .Sumcoin directory.
 
 If you choose to download the full blockchain on your raspnode, be sure to increase the swap size as shown above or you will likely get "bad_alloc" errors and Sumcoin will crash. If this happens, it can corrupt the database, which you'll know if when you try to restart it gets stuck on the "loading wallet" stage. To fix this issue you can run Sumcoin again with the "-reindex" parameter. This will reindex the blockchain so it is sort of like starting over and will take time. Even with an extended swap I have had Sumcoind stop responding and need to be killed and restarted during the downloading of the blockchain. However, after you are caught up, there shouldn't be any more significant issues.
 
-CONFIGURE HOME NETWORK TO SYNC WITH THE Sumcoin NETWORK
+## CONFIGURE HOME NETWORK TO SYNC WITH THE Sumcoin NETWORK
 In order to act as a supernode and upload blocks to requesting nodes your router will need to forward port 9333 to your raspnode. If you configured Sumcoin with upnp on by default, then Sumcoin will try to tell your router to forward the port automatically. If your router does not support UPnP or you didn't configure Sumcoin with it on, you'll have to forward the port yourself. To do this you'll need your raspnode's IP address which you can get by running ifconfig:
-
+```
 pi@raspnode~$ ifconfig
+```
+
 If you are cabled into your router directly the IP address will be under "eth0", if you are on wifi it will be under "wlan0".
 
-CONFIRM YOUR NODE IS REACHABLE BY THE NETWORK
+## CONFIRM YOUR NODE IS REACHABLE BY THE NETWORK
+
 To confirm that you are seeding the Sumcoin network you can check and see if you have more than 8 connections by running:
 ```
 pi@raspnode~$ Sumcoin-cli getinfo
