@@ -2,10 +2,30 @@
 
 ![](https://pbs.twimg.com/media/D9awnDAUcAAS5EB?format=png&name=900x900)
 
-
+### Preface
+Sumcoin is built on the Decentralized Bitcoin Protocol.  Many references will point to Bitcoin 'how to's' but will work the same way.
 
 ### LAST UPDATED JUNE 18, 2019
 Disclaimer: No guarantee these steps will work 100% of the time. Like all DIY tutorials they make assumptions about things and are subject to external libraries and software being updated or changed. Steps are periodically tested and update these steps for changes or additions, but no guarantee that some troubleshooting won't be needed to get your node up and running.
+
+## What Is A Full Node?
+A full node is a program that fully validates transactions and blocks. Almost all full nodes also help the network by accepting transactions and blocks from other full nodes, validating those transactions and blocks, and then relaying them to further full nodes.
+
+Most full nodes also serve lightweight clients by allowing them to transmit their transactions to the network and by notifying them when a transaction affects their wallet. If not enough nodes perform this function, clients won’t be able to connect through the peer-to-peer network—they’ll have to use centralized services instead.
+
+Many people and organizations volunteer to run full nodes using spare computing and bandwidth resources—but more volunteers are needed to allow Sumcoin to continue to grow. This document describes how you can help and what helping will cost you.
+
+## Costs And Warnings
+Running a Sumcoin full node comes with certain costs and can expose you to certain risks. This section will explain those costs and risks so you can decide whether you’re able to help the network.
+
+### Special Cases
+Miners, businesses, and privacy-conscious users rely on particular behavior from the full nodes they use, so they will often run their own full nodes and take special safety precautions. This document does not cover those precautions—it only describes running a full node to help support the Bitcoin network in general.
+
+Please seek out assistance in the community if you need help setting up your full node correctly to handle high-value and privacy-sensitive tasks. Do your own diligence to ensure who you get help from is ethical, reputable and qualified to assist you.
+
+### Secure Your Wallet
+It’s possible and safe to run a full node to support the network and use its wallet to store your Sumcoins, but you must take the same precautions you would when using any Sumcoin wallet. Please see the securing your wallet page for more information. [Securing your wallet](https://bitcoin.org/en/secure-your-wallet)
+
 
 ### PRELIMINARIES
 This tutorial is to install Sumcoin on a Raspberry Pi 3 b+. These steps will install version 0.16.1.0 If you wish to install 0.8.7.5 (A previous deprecated version) instead, you can find DIY steps here. Options are given to install the GUI and wallet or not. The blockchain is currently around 600.6MBs and so a minimum 16GB microSD card should be used unless the blockchain is to be stored externally (like on a USB drive).
