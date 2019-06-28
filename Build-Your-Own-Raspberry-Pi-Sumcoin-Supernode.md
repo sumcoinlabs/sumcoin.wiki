@@ -183,34 +183,31 @@ pi@raspnode~$ sudo shutdown -r now
 
 A swap file allows the microCD card to be used as extra memory if needed. It is slower and heavy use will shorten the life of a microSD card. Raspbian defaults to a 100Mb swap file which is not actually needed to build and run Sumcoin under normal operating conditions. However if you are expecting to download the whole blockchain on the raspnode or the blockchain gets significantly behind, the downloading of extra blocks to catch up can exceed the built in memory and cause Sumcoin to crash (possibly corrupting data). Enlarging the swap file by a little bit protects against this possibility.
 
-Edit /etc/dphys-swap:
-```
-pi@raspnode~$ sudo nano /etc/dphys-swapfile
-```
-And change the default size of 100
+Engage Swap File
 
-CONF_SWAPSIZE=100
-To 1000
-
-CONF_SWAPSIZE=1000
-Save and exit. Then run:
 ```
-pi@raspnode~$ sudo dphys-swapfile setup
-pi@raspnode~$ sudo dphys-swapfile swapon
+pi@raspnode~$ sudo fallocate -l 2G /swapfile;
+pi@raspnode~$ sudo chmod 600 /swapfile;
+pi@raspnode~$ sudo mkswap /swapfile;
+pi@raspnode~$ sudo swapon /swapfile;
 ```
 ### NETWORKING ON THE RASPBERRY PI
 If you are using an Ethernet cable and plugging directly into your router and DHCP is turned on, you can plug that in and you should have access to the Internet. You can check by pinging out:
+
 ```
 pi@raspnode~$ ping google.com
 ```
+
 If you start to see pings you are good. Hit <ctrl> + c to stop the pings. If you are using a wifi adapter and have a password set for your router, there are a few more steps to take. Setting up and troubleshooting wifi on the Raspberry Pi is beyond the scope of this tutorial, so if the basic setup shown here doesn't work, you can reference the Raspberry Pi documentation for help:
 
 http://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md
 
 To setup your wifi, edit the file /etc/wpa_supplicant/wpa_supplicant.conf:
+
 ```
 pi@raspnode~$ sudo nano /etc/wpa_supplicant/wpa_supplicant.conf
 ```
+
 Add this to the bottom of the file:
 ```
 network={
@@ -218,6 +215,7 @@ network={
     psk="<your wifi password here>"
 }
 ```
+
 For example, if your wifi network is named myHomeWifi and your wifi password is mySuperSecret then wpa_supplicant.conf should look something like:
 
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
@@ -227,11 +225,14 @@ network={
     ssid="myHomeWifi"
     psk="mySuperSecret"
 }
+
 Then restart your wifi interface:
+
 ```
 pi@raspnode~$ sudo ifdown wlan0
 pi@raspnode~$ sudo ifup wlan0
 ```
+
 If you need to set a static IP, that is currently out of the scope of this tutorial.
 
 ### DOWNLOADING Sumcoin DEPENDENCIES
@@ -239,21 +240,39 @@ If you need to set a static IP, that is currently out of the scope of this tutor
 In order to install Sumcoin we need to install a few tools and software packages. First let's make sure everything is up to date and update it if it isn't:
 ```
 pi@raspnode~$ sudo apt-get update
+pi@raspnode~$ sudo apt-get install git;
 pi@raspnode~$ sudo apt-get upgrade -y
 ```
-This one liner will download and install the packages we will need for Sumcoin 0.16.1.0:
+These few lines will download and install the packages we will need for Sumcoin 0.16.1.0:
+
 ```
 pi@raspnode~$ sudo apt-get install autoconf libtool libssl-dev libboost-all-dev libminiupnpc-dev -y
+pi@raspnode~$ sudo apt-get install -y build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils;
+pi@raspnode~$  sudo apt-get install -y software-properties-common
 ```
+
+### Update
+```
+sudo apt-get update;
+```
+
 That should take just a couple minutes. If you plan on using Sumcoin-qt (the GUI and wallet) then you'll have to install additional dependencies:
+
 ```
+pi@raspnode~$ sudo apt-get install -y libdb4.8-dev libdb4.8++-dev;
+pi@raspnode~$ sudo apt-get install -y libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools5-dev-tools libprotobuf-dev protobuf-compiler;
 pi@raspnode~$ sudo apt-get install qt4-dev-tools libprotobuf-dev protobuf-compiler libqrencode-dev -y
+pi@raspnode~$ sudo apt-get install -y libqt4-dev libprotobuf-dev protobuf-compiler;
+
 ```
+
 Make a directory to download required files:
+
 ```
 pi@raspnode~$ mkdir ~/bin
 pi@raspnode~$ cd ~/bin
 ```
+
 Sumcoin 0.16.1 uses version 4.8 of the Berkeley database so we'll need to download, build, and install that. If you wish to run your Sumcoin node without a wallet, you can skip to Installing Sumcoin.
 
 Download the Berkeley database source code, unzip it, then build the BerkeleyDB.
@@ -264,51 +283,70 @@ pi@raspnode~/bin$ cd db-4.8.30.NC/build_unix/
 pi@raspnode~/bin/db-4.8.30.NC/build_unix$ ../dist/configure --enable-cxx
 pi@raspnode~/bin/db-4.8.30.NC/build_unix$ make -j4
 ```
+
 The "make -j4" command should take around 5 minutes to complete. If you get errors, then remove the "-j4" and just execute "make". This will take around 20 minutes.
+
 ```
 pi@raspnode~/bin/db-4.8.30.NC/build_unix$ sudo make install
 ```
+
 ### INSTALLING Sumcoin
 Download the Sumcoin 0.16.1 source code from github and build it:
+
 ```
 pi@raspnode~/bin/db-4.8.30.NC/build_unix$ cd ~/bin
-pi@raspnode~/bin$ git clone -b 0.16 https://github.com/Sumcoin-project/Sumcoin.git
-pi@raspnode~/bin$ cd Sumcoin/
-pi@raspnode~/bin/Sumcoin$ ./autogen.sh
+pi@raspnode~/bin$ git clone -b 0.16 https://github.com/sumcoinlabs/sumcoin.git
+pi@raspnode~/bin$ cd sumcoin/
+pi@raspnode~/bin/sumcoin$ ./autogen.sh
 ```
+
 If you plan on using Sumcoin-Qt (the GUI and wallet) then use this command:
+
 ```
 pi@raspnode~/bin/Sumcoin$ ./configure CPPFLAGS="-I/usr/local/BerkeleyDB.4.8/include -O2" LDFLAGS="-L/usr/local/BerkeleyDB.4.8/lib" --with-gui --enable-upnp-default
 ```
+
 If you don't need the Sumcoin-Qt (GUI) and will run your raspnode 'headless', then use this command instead:
+
 ```
 pi@raspnode~/bin/Sumcoin$ ./configure CPPFLAGS="-I/usr/local/BerkeleyDB.4.8/include -O2" LDFLAGS="-L/usr/local/BerkeleyDB.4.8/lib"
 ```
+
 If you don't need the Sumcoin-Qt (GUI) and don't need wallet functionality (and so you didn't install the Berkeley DB) then use:
+
 ```
 pi@raspnode~/bin/Sumcoin$ ./configure --disable-wallet
 ```
+
 The '-O2' arguments above are a capital letter O, not the number zero. Make sure there is a space after /include and -O2.
 
 If you want Sumcoin to use UPnP to try to automatically forward port 9333 from your router than add "--enable-upnp-default" as another argument for configure.
 
 ### Once that completes, then run:
+
 ```
-pi@raspnode~/bin/Sumcoin$ make -j2
+pi@raspnode~/bin/sumcoin$ make -j2
 ```
+
 The "make -j2" command should take around 60 minutes to complete if running without including the GUI, and around 75 minutes if being run with the GUI. Don't use "-j4" for this build. If you get errors using "-j2", then just run "make" (it will take longer).
+
 ```
 pi@raspnode~/bin/Sumcoin$ sudo make install
 ```
+
 ### CONFIGURE AND RUN Sumcoin
 Move to your home directory:
+
 ```
-pi@raspnode~/bin/Sumcoin$ cd ~/
+pi@raspnode~/bin/sumcoin$ cd ~/
 ```
+
 If you want to run Sumcoind, then you'll need to create a config file. First run Sumcoind with:
+
 ```
 pi@raspnode~$ Sumcoind -daemon
 ```
+
 Some text will return that gives you an rpcuser and rpcpassword to use. You don't have to use these, but it is recommended.
 
 Press <ctrl> + c to stop Sumcoind and get the prompt back. This will also create the hidden .Sumcoin directory in your home directory which is where you need to add the config file. Create the new file and edit it with:
