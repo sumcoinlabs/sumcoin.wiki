@@ -13,7 +13,7 @@ A further presumption is that the sumcoind daemon has been installed, configured
 
 This is a step-by-step guide for adding sumcoind as a Hot Wallet Buy source. This is only an example and not to be construed as an endorsement for any particular exchange or wallet.
 
-### This has been tested on sumcoin Core v 0.16.1
+### This has been tested on Sumcoin Core v 0.16.1.0
 
  
 ### First, open a terminal window and login to your server as root.
@@ -87,12 +87,15 @@ The RPC (Remote Procedure Call) uses "credentials" to communicate between progra
 
 ```
 rpcuser=AnyNameYouWantHere
-rpcpassword=DontUseThis!YouHaveBeenWarned!
--or (preferred)-
+rpcpassword=DontUseThisMethod!YouHaveBeenWarned!
+```
+-(preferred)-
+```
 rpcauth=AnyNameYouWantHere:e5305a4d7e2c760b196882d2896f77$c5b5e7f6970f7c0544244189f45622887642dca2f36761bcecc1d8055fe8416d
 ```
 
 ### Your end result should look like this Example in sumcoin.conf (Tested v0.16.1)
+
 ```
 addresstype=legacy
 deprecatedrpc=accounts
@@ -102,6 +105,7 @@ daemon=1
 rpcallowip=your_Server_IP_for_CAS
 rpcauth=WalletName:bbc8fHC2jkeyojdlnlfnd89c1d61cee0aa70aa947e060617fd9231fac102b25cchh3jwls7bBb90e44ddca2
 ```
+
 ### Use either the top method or bottom (preferred) method.
 
 If using the first/top method, the rpcpassword is whatever you want it to be.      
@@ -125,44 +129,57 @@ root@root:./sumcoind -server -daemon
 Sumcoin Core and CAS will not be able to communicate until Sumcoin Core has "warmed up". It may take a few minutes - or longer.
 
 Ascertain that you have a default address. Use:
+
 ```
 sumcoin-cli listaccounts
 ```
+
 ### One of three things will be displayed:
-"Sumcoin Core is still "warming up". Give it a few minutes and try again."
+
+* "Sumcoin Core is still "warming up". Give it a few minutes and try again."
 
 "Empty brackets {} indicate that no address exists. You must create one."
 _Anything between the brackets means you can safely skip to the next part._
 
 If you get empty brackets (result #2), then create a default Wallet Address and Account name by running:
+
 ```
 sumcoin-cli getnewaddress "makeUpWalletNameBetweenQuotes"
 ```
+
 ### You can safely skip this if you are CERTAIN one has already been created.
 CAS will NOT work with Sumcoin Core unless at least one address exists!
 
-NOTE: sumcoind will take several hours (or longer) to completely synchronize with the Sumcoin network. CAS will NOT work with sumcoind until the synchronization is COMPLETE.
+NOTE: sumcoind may take several hours (or longer) to completely synchronize with the Sumcoin network. CAS will NOT work with sumcoind until the synchronization is COMPLETE.   As of June 2019 the block size is 600 MB
 
  
-## Configure CAS to communicate with your sumcoin Core wallet:
+## Configure CAS to communicate with your Sumcoin Core wallet:
 
 ### Assemble the required information for CAS:
 
 User: this is the “RPC User” you created earlier. For this example we'll just say it's “rpcuser”.
 Password: is the “RPCPassword” created by rpcauth.py earlier, or the one you made up (if you don't implement a token).  For this example, we'll make the password just plain “rpcpw”.
 
-### Accountname: 
-this is the account name of your wallet. An account name is neither required nor suggested. Account usage is deprecated in sumcoind, however to view any existing accounts, type:
+## Accountname:  * Deprecated *
+
+This is the account name of your wallet. An account name is not required for operation nor suggested. Account usage is deprecated in sumcoind, however it is useful to for operators to have a static address with a name.
+To view any existing accounts, type:
+
+* From command line
 ```
 sumcoin-cli listaccounts
 ```
+* From Debug console
+
+list accounts
+
 This parameter may be safely omitted if only a default account exists ("").
 If you choose to specify an account, select one named in the list.
 Whether using the default ("") or not, we'll refer to it as "walletname" in the examples below.
  
 
+## Next, add a new crypto-currency type to CAS:
 
-### Next, add a new crypto-currency type to CAS:
 * Enter the “Crypto Settings” menu in the left-hand column. 
 * Click on the “+ ADD” button. 
 * Create a suitable description, i.e. “sumcoind SUM”.
@@ -174,16 +191,13 @@ Whether using the default ("") or not, we'll refer to it as "walletname" in the 
 * Enter the Parameters for the Hot Wallet Buy source as determined in the previous step:
 
 ### Example (typical): 
-“http:walletName:rpcpw:CASserverIP:3332”
+“http:rpcuser:rpcpassword:IPaddressofDaemon:3332”
 
-### Example with a specific wallet: 
-“http:rpcuser:rpcpw:CASserverIP:3332:walletname”
+### Click on “SUBMIT” to save your settings.
 
-## Click on “SUBMIT” to save your settings.
-
-## Finally, test it out by selecting Test Hot Wallet Buy from the RUN SUM SETTINGS TEST.
+## Finally, test it out by selecting Test Hot Wallet Buy/sell options from the RUN SUM SETTINGS TEST.
 
 ### Presuming everything was entered correctly, you should receive confirmation of success!
 You should also now configure the Hot Wallet Sell using the same parameters if you implement it on a BATMThree (or other 2-way).
  
-      ##     You're done!
+##   You're done!
