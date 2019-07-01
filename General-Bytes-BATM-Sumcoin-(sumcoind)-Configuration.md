@@ -82,7 +82,7 @@ rpcallowip=your_Server_IP_for_CAS
 ```
 ## It should look something like this
 
-![](https://twitter.com/SumcoinIndex/status/1145632575328673792/photo/1)
+https://pbs.twimg.com/media/D-YawFbUYAA-Eru?format=jpg&name=medium
 
 The RPC (Remote Procedure Call) uses "credentials" to communicate between programs. It's required, and can be a security issue if insecure. Depending on the RPC settings and your firewall, you might expose your wallet to the world - and that would be unwise. Research the subject before randomly changing any settings.
 
