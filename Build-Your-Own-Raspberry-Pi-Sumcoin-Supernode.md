@@ -237,33 +237,25 @@ If you need to set a static IP, that is currently out of the scope of this tutor
 
 ### DOWNLOADING Sumcoin DEPENDENCIES
 
+## DOWNLOADING SUMCOIN DEPENDENCIES
+
 In order to install Sumcoin we need to install a few tools and software packages. First let's make sure everything is up to date and update it if it isn't:
+
 ```
 pi@raspnode~$ sudo apt-get update
-pi@raspnode~$ sudo apt-get install git;
 pi@raspnode~$ sudo apt-get upgrade -y
 ```
-These few lines will download and install the packages we will need for Sumcoin 0.16.1.0:
+
+This one liner will download and install the packages we will need for Sumcoin 0.16.1:
 
 ```
 pi@raspnode~$ sudo apt-get install autoconf libtool libssl-dev libboost-all-dev libminiupnpc-dev -y
-pi@raspnode~$ sudo apt-get install -y build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils;
-pi@raspnode~$  sudo apt-get install -y software-properties-common
 ```
 
-### Update
-```
-sudo apt-get update;
-```
-
-That should take just a couple minutes. If you plan on using Sumcoin-qt (the GUI and wallet) then you'll have to install additional dependencies:
+That should take just a couple minutes. If you plan on using sumcoin-qt (the GUI and wallet) then you'll have to install additional dependencies:
 
 ```
-pi@raspnode~$ sudo apt-get install -y libdb4.8-dev libdb4.8++-dev;
-pi@raspnode~$ sudo apt-get install -y libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools5-dev-tools libprotobuf-dev protobuf-compiler;
 pi@raspnode~$ sudo apt-get install qt4-dev-tools libprotobuf-dev protobuf-compiler libqrencode-dev -y
-pi@raspnode~$ sudo apt-get install -y libqt4-dev libprotobuf-dev protobuf-compiler;
-
 ```
 
 Make a directory to download required files:
@@ -276,6 +268,7 @@ pi@raspnode~$ cd ~/bin
 Sumcoin 0.16.1 uses version 4.8 of the Berkeley database so we'll need to download, build, and install that. If you wish to run your Sumcoin node without a wallet, you can skip to Installing Sumcoin.
 
 Download the Berkeley database source code, unzip it, then build the BerkeleyDB.
+
 ```
 pi@raspnode~/bin$ wget http://download.oracle.com/berkeley-db/db-4.8.30.NC.tar.gz
 pi@raspnode~/bin$ tar -xzvf db-4.8.30.NC.tar.gz
@@ -290,39 +283,40 @@ The "make -j4" command should take around 5 minutes to complete. If you get erro
 pi@raspnode~/bin/db-4.8.30.NC/build_unix$ sudo make install
 ```
 
-### INSTALLING Sumcoin
-Download the Sumcoin 0.16.1 source code from github and build it:
+## INSTALLING SUMCOIN
+
+### Download the Sumcoin 0.16.1 source code from github and build it:
 
 ```
 pi@raspnode~/bin/db-4.8.30.NC/build_unix$ cd ~/bin
-pi@raspnode~/bin$ git clone -b 0.16 https://github.com/sumcoinlabs/sumcoin.git
+pi@raspnode~/bin$ git clone -b 0.17 https://github.com/sumcoinlabs/sumcoin.git
 pi@raspnode~/bin$ cd sumcoin/
 pi@raspnode~/bin/sumcoin$ ./autogen.sh
 ```
 
-If you plan on using Sumcoin-Qt (the GUI and wallet) then use this command:
+If you plan on using sumcoin-Qt (the GUI and wallet) then use this command:
 
 ```
-pi@raspnode~/bin/Sumcoin$ ./configure CPPFLAGS="-I/usr/local/BerkeleyDB.4.8/include -O2" LDFLAGS="-L/usr/local/BerkeleyDB.4.8/lib" --with-gui --enable-upnp-default
+pi@raspnode~/bin/sumcoin$ ./configure CPPFLAGS="-I/usr/local/BerkeleyDB.4.8/include -O2" LDFLAGS="-L/usr/local/BerkeleyDB.4.8/lib" --with-gui --enable-upnp-default
 ```
 
-If you don't need the Sumcoin-Qt (GUI) and will run your raspnode 'headless', then use this command instead:
+If you don't need the sumcoin-Qt (GUI) and will run your raspnode 'headless', then use this command instead:
 
 ```
-pi@raspnode~/bin/Sumcoin$ ./configure CPPFLAGS="-I/usr/local/BerkeleyDB.4.8/include -O2" LDFLAGS="-L/usr/local/BerkeleyDB.4.8/lib"
+pi@raspnode~/bin/sumcoin$ ./configure CPPFLAGS="-I/usr/local/BerkeleyDB.4.8/include -O2" LDFLAGS="-L/usr/local/BerkeleyDB.4.8/lib"
 ```
 
-If you don't need the Sumcoin-Qt (GUI) and don't need wallet functionality (and so you didn't install the Berkeley DB) then use:
+If you don't need the sumcoin-Qt (GUI) and don't need wallet functionality (and so you didn't install the Berkeley DB) then use:
 
 ```
-pi@raspnode~/bin/Sumcoin$ ./configure --disable-wallet
+pi@raspnode~/bin/sumcoin$ ./configure --disable-wallet
 ```
 
 The '-O2' arguments above are a capital letter O, not the number zero. Make sure there is a space after /include and -O2.
 
-If you want Sumcoin to use UPnP to try to automatically forward port 9333 from your router than add "--enable-upnp-default" as another argument for configure.
+If you want sumcoin to use UPnP to try to automatically forward port 3333 from your router than add "--enable-upnp-default" as another argument for configure.
 
-### Once that completes, then run:
+Once that completes, then run:
 
 ```
 pi@raspnode~/bin/sumcoin$ make -j2
@@ -331,7 +325,7 @@ pi@raspnode~/bin/sumcoin$ make -j2
 The "make -j2" command should take around 60 minutes to complete if running without including the GUI, and around 75 minutes if being run with the GUI. Don't use "-j4" for this build. If you get errors using "-j2", then just run "make" (it will take longer).
 
 ```
-pi@raspnode~/bin/Sumcoin$ sudo make install
+pi@raspnode~/bin/sumcoin$ sudo make install
 ```
 
 ### CONFIGURE AND RUN Sumcoin
@@ -341,17 +335,17 @@ Move to your home directory:
 pi@raspnode~/bin/sumcoin$ cd ~/
 ```
 
-If you want to run Sumcoind, then you'll need to create a config file. First run Sumcoind with:
+If you want to run sumcoind, then you'll need to create a config file. First run sumcoind with:
 
 ```
-pi@raspnode~$ Sumcoind -daemon
+pi@raspnode~$ sumcoind -server -daemon
 ```
 
 Some text will return that gives you an rpcuser and rpcpassword to use. You don't have to use these, but it is recommended.
 
-Press <ctrl> + c to stop Sumcoind and get the prompt back. This will also create the hidden .Sumcoin directory in your home directory which is where you need to add the config file. Create the new file and edit it with:
+Press <ctrl> + c to stop sumcoind and get the prompt back. This will also create the hidden .Sumcoin directory in your home directory which is where you need to add the config file. Create the new file and edit it with:
 ```
-pi@raspnode~$ nano .Sumcoin/Sumcoin.conf
+pi@raspnode~$ nano .sumcoin/sumcoin.conf
 ```
 And add in a rpcuser and rpcpassword, it should look something like this if you use the one suggested by Sumcoind:
 ```
@@ -360,9 +354,9 @@ rpcpassword=21Hy2d5kycuoLzWxdJjQoVN1jtL7Q5kzqhHz3ZfuYNCU
 ```
 * THIS IS JUST AN EXAMPLE, DO NOT USE THIS PASSWORD!
 
-Save and exit and now you can run Sumcoind with:
+Save and exit and now you can run sumcoind with:
 ```
-pi@raspnode~$ Sumcoind -daemon
+pi@raspnode~$ ./sumcoind -server -daemon
 ```
 
 Once the desktop has launched, open a terminal window:
@@ -370,7 +364,7 @@ Once the desktop has launched, open a terminal window:
 
 Then run:
 ```
-pi@raspnode~$ Sumcoin-qt
+pi@raspnode~$ ./sumcoin-qt
 ```
 Downloading and verifying the full Sumcoin blockchain on the raspberry pi takes around 2 hours as of June 2019 (a significant reduction from using 0.8.7.5 which took around 6 hours, this is probably due to header first improvements). If you already have a copy of the blockchain on another computer, you can transfer the contents of the Sumcoin data directory (except for wallet.dat, unless you wish to move your wallet over as well) to the .Sumcoin directory.
 
@@ -388,5 +382,5 @@ If you are cabled into your router directly the IP address will be under "eth0",
 
 To confirm that you are seeding the Sumcoin network you can check and see if you have more than 8 connections by running:
 ```
-pi@raspnode~$ Sumcoin-cli getinfo
+pi@raspnode~$ ./sumcoin-cli getinfo
 ```
