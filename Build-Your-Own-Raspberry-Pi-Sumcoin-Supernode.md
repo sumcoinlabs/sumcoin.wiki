@@ -235,7 +235,6 @@ pi@raspnode~$ sudo ifup wlan0
 
 If you need to set a static IP, that is currently out of the scope of this tutorial.
 
-### DOWNLOADING Sumcoin DEPENDENCIES
 
 ## DOWNLOADING SUMCOIN DEPENDENCIES
 
@@ -329,6 +328,7 @@ pi@raspnode~/bin/sumcoin$ sudo make install
 ```
 
 ### CONFIGURE AND RUN Sumcoin
+
 Move to your home directory:
 
 ```
