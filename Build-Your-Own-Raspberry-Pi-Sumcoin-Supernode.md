@@ -241,20 +241,22 @@ If you need to set a static IP, that is currently out of the scope of this tutor
 In order to install Sumcoin we need to install a few tools and software packages. First let's make sure everything is up to date and update it if it isn't:
 
 ```
-pi@raspnode~$ sudo apt-get update
-pi@raspnode~$ sudo apt-get upgrade -y
-```
-
-This one liner will download and install the packages we will need for Sumcoin 0.16.1:
+sudo apt-get update;
+sudo apt-get upgrade -y;
+sudo apt-get install git;
 
 ```
-pi@raspnode~$ sudo apt-get install autoconf libtool libssl-dev libboost-all-dev libminiupnpc-dev -y
+
+Dependancies to download and install the packages needed for Sumcoin 0.16.1 - 0.17.1:
+
+```
+sudo apt-get install autoconf libtool libssl-dev libboost-all-dev libminiupnpc-dev -y;
 ```
 
 That should take just a couple minutes. If you plan on using sumcoin-qt (the GUI and wallet) then you'll have to install additional dependencies:
 
 ```
-pi@raspnode~$ sudo apt-get install qt4-dev-tools libprotobuf-dev protobuf-compiler libqrencode-dev -y
+sudo apt-get install qt4-dev-tools libprotobuf-dev protobuf-compiler libqrencode-dev -y;
 ```
 
 Make a directory to download required files:
