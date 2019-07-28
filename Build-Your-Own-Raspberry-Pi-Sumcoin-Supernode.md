@@ -261,6 +261,8 @@ sudo apt-get install qt4-dev-tools libprotobuf-dev protobuf-compiler libqrencode
 ```
 sudo apt-get install -y libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools5-dev-tools libprotobuf-dev protobuf-compiler;
 ```
+sudo apt-get install -y build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils;
+```
 
 Make a directory to download required files:
 
@@ -269,7 +271,7 @@ pi@raspnode~$ mkdir ~/bin
 pi@raspnode~$ cd ~/bin
 ```
 
-Sumcoin 0.16.1 uses version 4.8 of the Berkeley database so we'll need to download, build, and install that. If you wish to run your Sumcoin node without a wallet, you can skip to Installing Sumcoin.
+Sumcoin 0.16.1 and 0.17.1 uses version 4.8 of the Berkeley database so we'll need to download, build, and install that. If you wish to run your Sumcoin node without a wallet, you can skip to Installing Sumcoin.
 
 Download the Berkeley database source code, unzip it, then build the BerkeleyDB.
 
@@ -289,7 +291,7 @@ pi@raspnode~/bin/db-4.8.30.NC/build_unix$ sudo make install
 
 ## INSTALLING SUMCOIN
 
-### Download the Sumcoin 0.16.1 source code from github and build it:
+### Download the Sumcoin 0.16.1 or 0.17.1 source code from github and build it:
 
 ```
 pi@raspnode~/bin/db-4.8.30.NC/build_unix$ cd ~/bin
