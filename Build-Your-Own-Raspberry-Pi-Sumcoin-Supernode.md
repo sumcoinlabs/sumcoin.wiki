@@ -261,6 +261,7 @@ sudo apt-get install qt4-dev-tools libprotobuf-dev protobuf-compiler libqrencode
 ```
 sudo apt-get install -y libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools5-dev-tools libprotobuf-dev protobuf-compiler;
 ```
+```
 sudo apt-get install -y build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils;
 ```
 
@@ -268,6 +269,7 @@ Make a directory to download required files:
 
 ```
 pi@raspnode~$ mkdir ~/bin
+
 pi@raspnode~$ cd ~/bin
 ```
 
@@ -277,9 +279,13 @@ Download the Berkeley database source code, unzip it, then build the BerkeleyDB.
 
 ```
 pi@raspnode~/bin$ wget http://download.oracle.com/berkeley-db/db-4.8.30.NC.tar.gz
+
 pi@raspnode~/bin$ tar -xzvf db-4.8.30.NC.tar.gz
+
 pi@raspnode~/bin$ cd db-4.8.30.NC/build_unix/
+
 pi@raspnode~/bin/db-4.8.30.NC/build_unix$ ../dist/configure --enable-cxx
+
 pi@raspnode~/bin/db-4.8.30.NC/build_unix$ make -j4
 ```
 
