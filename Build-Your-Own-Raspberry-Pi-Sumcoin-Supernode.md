@@ -258,6 +258,9 @@ That should take just a couple minutes. If you plan on using sumcoin-qt (the GUI
 ```
 sudo apt-get install qt4-dev-tools libprotobuf-dev protobuf-compiler libqrencode-dev -y;
 ```
+```
+sudo apt-get install -y libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools5-dev-tools libprotobuf-dev protobuf-compiler;
+```
 
 Make a directory to download required files:
 
