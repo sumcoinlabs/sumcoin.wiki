@@ -342,48 +342,57 @@ pi@raspnode~/bin/sumcoin$ sudo make install
 
 ### CONFIGURE AND RUN Sumcoin
 
-Move to your home directory:
-
-```
-pi@raspnode~/bin/sumcoin$ cd ~/
-```
-
 If you want to run sumcoind, then you'll need to create a config file. First run sumcoind with:
 
 ```
-pi@raspnode~$ sumcoind -server -daemon
+pi@raspnode~/bin/sumcoin/src/qt/$ ./sumcoin-qt
 ```
 
 Some text will return that gives you an rpcuser and rpcpassword to use. You don't have to use these, but it is recommended.
 
 Press <ctrl> + c to stop sumcoind and get the prompt back. This will also create the hidden .Sumcoin directory in your home directory which is where you need to add the config file. Create the new file and edit it with:
 ```
-pi@raspnode~$ nano .sumcoin/sumcoin.conf
+pi@raspnode~$ cd .sumcoin
+```
+```
+pi@raspnode~/.sumcoin$ touch sumcoin.conf
 ```
 And add in a rpcuser and rpcpassword, it should look something like this if you use the one suggested by Sumcoind:
 ```
+server=1
+daemon=1
 rpcuser=Sumcoinrpc
 rpcpassword=21Hy2d5kycuoLzWxdJjQoVN1jtL7Q5kzqhHz3ZfuYNCU
 ```
-* THIS IS JUST AN EXAMPLE, DO NOT USE THIS PASSWORD!
+
+SAVE
+
+* THIS IS JUST AN EXAMPLE, DO NOT USE THIS PASSWORD - you will get robbed!
+
+## RUN
 
 Save and exit and now you can run sumcoind with:
+
+Without GUI
+
 ```
-pi@raspnode~$ ./sumcoind -server -daemon
+pi@raspnode~/bin/sumcoin/src/$ ./sumcoind -server -daemon
 ```
 
 Once the desktop has launched, open a terminal window:
 
 
-Then run:
+## RUN GUI
+
 ```
-pi@raspnode~$ ./sumcoin-qt
+pi@raspnode~/bin/sumcoin/src/qt/$ ./sumcoin-qt
 ```
 Downloading and verifying the full Sumcoin blockchain on the raspberry pi takes around 2 hours as of June 2019 (a significant reduction from using 0.8.7.5 which took around 6 hours, this is probably due to header first improvements). If you already have a copy of the blockchain on another computer, you can transfer the contents of the Sumcoin data directory (except for wallet.dat, unless you wish to move your wallet over as well) to the .Sumcoin directory.
 
 If you choose to download the full blockchain on your raspnode, be sure to increase the swap size as shown above or you will likely get "bad_alloc" errors and Sumcoin will crash. If this happens, it can corrupt the database, which you'll know if when you try to restart it gets stuck on the "loading wallet" stage. To fix this issue you can run Sumcoin again with the "-reindex" parameter. This will reindex the blockchain so it is sort of like starting over and will take time. Even with an extended swap I have had Sumcoind stop responding and need to be killed and restarted during the downloading of the blockchain. However, after you are caught up, there shouldn't be any more significant issues.
 
 ## CONFIGURE HOME NETWORK TO SYNC WITH THE Sumcoin NETWORK
+
 In order to act as a supernode and upload blocks to requesting nodes your router will need to forward port 9333 to your raspnode. If you configured Sumcoin with upnp on by default, then Sumcoin will try to tell your router to forward the port automatically. If your router does not support UPnP or you didn't configure Sumcoin with it on, you'll have to forward the port yourself. To do this you'll need your raspnode's IP address which you can get by running ifconfig:
 ```
 pi@raspnode~$ ifconfig
@@ -395,5 +404,5 @@ If you are cabled into your router directly the IP address will be under "eth0",
 
 To confirm that you are seeding the Sumcoin network you can check and see if you have more than 8 connections by running:
 ```
-pi@raspnode~$ ./sumcoin-cli getinfo
+pi@raspnode~/bin/sumcoin/src/$ ./sumcoin-cli getinfo
 ```
