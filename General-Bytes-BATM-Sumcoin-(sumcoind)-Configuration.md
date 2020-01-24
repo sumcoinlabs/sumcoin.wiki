@@ -185,6 +185,11 @@ This parameter may be safely omitted if only a default account exists ("").
 If you choose to specify an account, select one named in the list.
 Whether using the default ("") or not, we'll refer to it as "walletname" in the examples below.
  
+# IF RUNNING ON GB ATM CLOUD SERVER & wallet is on outside server
+
+You will need to install this program on the wallet server
+
+https://github.com/GENERALBYTESCOM/batm_public/tree/master/batm_ssh_tunnel
 
 ## Next, add a new crypto-currency type to CAS:
 
