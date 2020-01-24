@@ -13,7 +13,7 @@ A further presumption is that the sumcoind daemon has been installed, configured
 
 This is a step-by-step guide for adding sumcoind as a Hot Wallet Buy source. This is only an example and not to be construed as an endorsement for any particular exchange or wallet.
 
-### This has been tested on Sumcoin Core v 0.16.1.0
+### This has been tested on Sumcoin Core v 0.17.1.0
 
  
 ### First, open a terminal window and login to your server as root.
@@ -79,6 +79,9 @@ addresstype=legacy
 server=1
 daemon=1
 rpcallowip=your_Server_IP_for_CAS
+rpcuser=username 
+rpcpassword=password
+rpcport=3332
 ```
 ## It should look something like this
 
@@ -86,7 +89,7 @@ https://pbs.twimg.com/media/D-YawFbUYAA-Eru?format=jpg&name=medium
 
 The RPC (Remote Procedure Call) uses "credentials" to communicate between programs. It's required, and can be a security issue if insecure. Depending on the RPC settings and your firewall, you might expose your wallet to the world - and that would be unwise. Research the subject before randomly changing any settings.
 
-### Add your RPC user credentials:
+### Your RPC user credentials:
 
 ```
 rpcuser=AnyNameYouWantHere
@@ -97,7 +100,7 @@ rpcpassword=DontUseThisMethod!YouHaveBeenWarned!
 rpcauth=AnyNameYouWantHere:e5305a4d7e2c760b196882d2896f77$c5b5e7f6970f7c0544244189f45622887642dca2f36761bcecc1d8055fe8416d
 ```
 
-### Your end result should look like this Example in sumcoin.conf (Tested v0.16.1)
+### Your end result should look like this Example in sumcoin.conf (Tested up to v0.17.1)
 
 ```
 addresstype=legacy
