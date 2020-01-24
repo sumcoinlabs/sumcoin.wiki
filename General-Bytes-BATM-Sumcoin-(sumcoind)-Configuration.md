@@ -109,8 +109,10 @@ deprecatedrpc=estimatefee
 server=1
 daemon=1
 rpcallowip=your_Server_IP_for_CAS
+rpcport=3332
 rpcauth=WalletName:bbc8fHC2jkeyojdlnlfnd89c1d61cee0aa70aa947e060617fd9231fac102b25cchh3jwls7bBb90e44ddca2
 ```
+
 
 ### Use either the top method or bottom (preferred) method.
 
