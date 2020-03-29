@@ -309,19 +309,19 @@ cd sumcoin;
 If you plan on using sumcoin-Qt (the GUI and wallet) then use this command:
 
 ```
-pi@raspnode~/bin/sumcoin$ ./configure CPPFLAGS="-I/usr/local/BerkeleyDB.4.8/include -O2" LDFLAGS="-L/usr/local/BerkeleyDB.4.8/lib" --with-gui --enable-upnp-default
+./configure CPPFLAGS="-I/usr/local/BerkeleyDB.4.8/include -O2" LDFLAGS="-L/usr/local/BerkeleyDB.4.8/lib" --with-gui --enable-upnp-default
 ```
 
 If you don't need the sumcoin-Qt (GUI) and will run your raspnode 'headless', then use this command instead:
 
 ```
-pi@raspnode~/bin/sumcoin$ ./configure CPPFLAGS="-I/usr/local/BerkeleyDB.4.8/include -O2" LDFLAGS="-L/usr/local/BerkeleyDB.4.8/lib"
+./configure CPPFLAGS="-I/usr/local/BerkeleyDB.4.8/include -O2" LDFLAGS="-L/usr/local/BerkeleyDB.4.8/lib"
 ```
 
 If you don't need the sumcoin-Qt (GUI) and don't need wallet functionality (and so you didn't install the Berkeley DB) then use:
 
 ```
-pi@raspnode~/bin/sumcoin$ ./configure --disable-wallet
+./configure --disable-wallet
 ```
 
 The '-O2' arguments above are a capital letter O, not the number zero. Make sure there is a space after /include and -O2.
@@ -331,13 +331,13 @@ If you want sumcoin to use UPnP to try to automatically forward port 3333 from y
 Once that completes, then run:
 
 ```
-pi@raspnode~/bin/sumcoin$ make -j2
+make -j2
 ```
 
 The "make -j2" command should take around 60 minutes to complete if running without including the GUI, and around 75 minutes if being run with the GUI. Don't use "-j4" for this build. If you get errors using "-j2", then just run "make" (it will take longer).
 
 ```
-pi@raspnode~/bin/sumcoin$ sudo make install
+sudo make install
 ```
 
 ### CONFIGURE AND RUN Sumcoin
