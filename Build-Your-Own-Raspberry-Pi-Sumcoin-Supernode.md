@@ -186,10 +186,10 @@ A swap file allows the microCD card to be used as extra memory if needed. It is 
 Engage Swap File
 
 ```
-pi@raspnode~$ sudo fallocate -l 2G /swapfile;
-pi@raspnode~$ sudo chmod 600 /swapfile;
-pi@raspnode~$ sudo mkswap /swapfile;
-pi@raspnode~$ sudo swapon /swapfile;
+sudo fallocate -l 2G /swapfile;
+sudo chmod 600 /swapfile;
+sudo mkswap /swapfile;
+sudo swapon /swapfile;
 ```
 ### NETWORKING ON THE RASPBERRY PI
 If you are using an Ethernet cable and plugging directly into your router and DHCP is turned on, you can plug that in and you should have access to the Internet. You can check by pinging out:
@@ -268,9 +268,9 @@ sudo apt-get install -y build-essential libtool autotools-dev automake pkg-confi
 Make a directory to download required files:
 
 ```
-pi@raspnode~$ mkdir ~/bin
+mkdir ~/bin;
 
-pi@raspnode~$ cd ~/bin
+cd ~/bin
 ```
 
 Sumcoin 0.16.1 and 0.17.1 uses version 4.8 of the Berkeley database so we'll need to download, build, and install that. If you wish to run your Sumcoin node without a wallet, you can skip to Installing Sumcoin.
@@ -278,32 +278,32 @@ Sumcoin 0.16.1 and 0.17.1 uses version 4.8 of the Berkeley database so we'll nee
 Download the Berkeley database source code, unzip it, then build the BerkeleyDB.
 
 ```
-pi@raspnode~/bin$ wget http://download.oracle.com/berkeley-db/db-4.8.30.NC.tar.gz
+wget http://download.oracle.com/berkeley-db/db-4.8.30.NC.tar.gz;
 
-pi@raspnode~/bin$ tar -xzvf db-4.8.30.NC.tar.gz
+tar -xzvf db-4.8.30.NC.tar.gz;
 
-pi@raspnode~/bin$ cd db-4.8.30.NC/build_unix/
+cd db-4.8.30.NC/build_unix/;
 
-pi@raspnode~/bin/db-4.8.30.NC/build_unix$ ../dist/configure --enable-cxx
+../dist/configure --enable-cxx;
 
-pi@raspnode~/bin/db-4.8.30.NC/build_unix$ make -j4
+make -j4
 ```
 
 The "make -j4" command should take around 5 minutes to complete. If you get errors, then remove the "-j4" and just execute "make". This will take around 20 minutes.
 
 ```
-pi@raspnode~/bin/db-4.8.30.NC/build_unix$ sudo make install
+sudo make install
 ```
 
 ## INSTALLING SUMCOIN
 
-### Download the Sumcoin 0.16.1 or 0.17.1 source code from github and build it:
+### Download the Sumcoin 0.17.1 source code from github and build it:
 
 ```
-pi@raspnode~/bin/db-4.8.30.NC/build_unix$ cd ~/bin
-pi@raspnode~/bin$ git clone -b 0.17 https://github.com/sumcoinlabs/sumcoin.git
-pi@raspnode~/bin$ cd sumcoin/
-pi@raspnode~/bin/sumcoin$ ./autogen.sh
+cd ~/bin;
+git clone -b 0.17 https://github.com/sumcoinlabs/sumcoin.git;
+cd sumcoin;
+./autogen.sh
 ```
 
 If you plan on using sumcoin-Qt (the GUI and wallet) then use this command:
